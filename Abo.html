@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDY PRO BY ABO KAMAL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2b1055, #7597de);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            margin: 20px auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .platform-title {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #fff;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .platform-subtitle {
+            font-size: 14px;
+            color: #00c6ff;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        h2 {
+            font-size: 22px;
+            margin: 15px 0;
+            color: #00c6ff;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 10px 0;
+            color: #fff;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #00c6ff;
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0072ff;
+            transform: translateY(-2px);
+        }
+
+        .toggle {
+            margin-top: 15px;
+            cursor: pointer;
+            color: #00c6ff;
+            font-size: 14px;
+            text-decoration: underline;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .lesson {
+            text-align: right;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .quiz-question {
+            margin: 20px 0;
+            text-align: right;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: right;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .correct {
+            background: #4CAF50 !important;
+        }
+
+        .wrong {
+            background: #f44336 !important;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: #00c6ff;
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .dashboard-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: right;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            gap: 10px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .subject-btn {
+            background: rgba(0, 198, 255, 0.3);
+            margin: 8px 0;
+            border: 2px solid #00c6ff;
+        }
+
+        .subject-btn:hover {
+            background: rgba(0, 198, 255, 0.5);
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        iframe {
+            border-radius: 10px;
+            margin: 15px 0;
+            border: none;
+            width: 100%;
+            height: 250px;
+        }
+
+        .lesson-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .lesson-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: right;
+        }
+
+        .teacher-badge {
+            background: #ff9800;
+            color: #000;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .admin-section {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: right;
+        }
+
+        .admin-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffa726);
+            margin: 8px 0;
+        }
+
+        .admin-btn:hover {
+            background: linear-gradient(45deg, #ff5252, #ff9800);
+        }
+
+        .video-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            text-align: right;
+        }
+
+        .delete-btn {
+            background: #f44336;
+            padding: 8px 15px;
+            font-size: 14px;
+            width: auto;
+            margin: 5px;
+        }
+
+        .edit-btn {
+            background: #ff9800;
+            padding: 8px 15px;
+            font-size: 14px;
+            width: auto;
+            margin: 5px;
+        }
+
+        .sync-status {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .online {
+            color: #4CAF50;
+        }
+
+        .offline {
+            color: #f44336;
+        }
+
+        /* أنماط التحكم في الفيديو الجديدة */
+        .video-controls {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: rgba(0, 198, 255, 0.3);
+            border: 2px solid #00c6ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .control-btn:hover {
+            background: rgba(0, 198, 255, 0.5);
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(45deg, #45a049, #4CAF50);
+        }
+
+        .fullscreen-mode {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .fullscreen-video {
+            width: 90%;
+            height: 70%;
+            border-radius: 10px;
+        }
+
+        .close-fullscreen {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .speed-control {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin: 0 5px;
+        }
+
+        /* أنماط الإشعارات */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            z-index: 10000;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .notification.success { background: #4CAF50; }
+        .notification.error { background: #f44336; }
+        .notification.info { background: #2196F3; }
+        .notification.warning { background: #FF9800; }
+
+        /* تأثيرات تحميل */
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #00c6ff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* أنماط الإنجازات */
+        .achievement-badge {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #000;
+            padding: 8px 12px;
+            border-radius: 20px;
+            margin: 5px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        /* تحسينات للهواتف المحمولة */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 20px 15px;
+                margin: 10px auto;
+            }
+            
+            .platform-title {
+                font-size: 24px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .video-controls {
+                flex-direction: column;
+            }
+            
+            .control-btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+        }
+    </style>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<!-- شاشة البداية -->
+<div class="container active" id="startSection">
+    <div class="platform-title">STUDY PRO</div>
+    <div class="platform-subtitle">BY ABO KAMAL</div>
+    <p>النسخة النهائية - نظام التخزين السحابي</p>
+    <div class="sync-status online">
+        🟢 جاهز للتشغيل
+    </div>
+    <button onclick="showSection('loginSection')">ابدأ الرحلة التعليمية</button>
+</div>
+
+<!-- تسجيل الدخول -->
+<div class="container section" id="loginSection">
+    <div class="platform-title">STUDY PRO</div>
+    <div class="platform-subtitle">BY ABO KAMAL</div>
+    <input type="text" id="name" placeholder="الاسم الكامل" style="display:none;">
+    <input type="email" id="email" placeholder="البريد الإلكتروني">
+    <input type="tel" id="phone" placeholder="رقم الهاتف" style="display:none;">
+    <input type="tel" id="parentPhone" placeholder="رقم ولي الأمر" style="display:none;">
+    <input type="password" id="password" placeholder="كلمة المرور">
+    <button id="actionBtn">تسجيل الدخول</button>
+    <div class="toggle" id="toggleForm">ليس لديك حساب؟ سجل الآن</div>
+</div>
+
+<!-- اختيار اللغة -->
+<div class="container section" id="languageSection">
+    <div class="platform-title">STUDY PRO</div>
+    <div class="platform-subtitle">BY ABO KAMAL</div>
+    <h1>🌍 اختر اللغة</h1>
+    <select id="languageSelect">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+    </select>
+    <button onclick="showSection('stageSection')">التالي</button>
+</div>
+
+<!-- اختيار المرحلة -->
+<div class="container section" id="stageSection">
+    <div class="platform-title">STUDY PRO</div>
+    <div class="platform-subtitle">BY ABO KAMAL</div>
+    <h1>📚 اختر المرحلة</h1>
+    <select id="stageSelect">
+        <option value="primary">المرحلة الابتدائية</option>
+        <option value="middle">المرحلة الإعدادية</option>
+        <option value="secondary">المرحلة الثانوية</option>
+    </select>
+    <button onclick="showGradeSection()">التالي</button>
+</div>
+
+<!-- اختيار الصف -->
+<div class="container section" id="gradeSection">
+    <div class="platform-title">STUDY PRO</div>
+    <div class="platform-subtitle">BY ABO KAMAL</div>
+    <h1>🏫 اختر الصف</h1>
+    <select id="gradeSelect"></select>
+    <button onclick="showDashboard()">الدخول للتعلم</button>
+</div>
+
+<!-- لوحة التحكم الرئيسية -->
+<div class="container section" id="dashboardSection">
+    <div class="platform-title">STUDY PRO</div>
+    <div class="platform-subtitle">BY ABO KAMAL</div>
+    <h1>🎯 لوحة التعلم</h1>
+    <div class="sync-status online">
+        🟢 متصل بالنظام
+    </div>
+    <div class="stats">
+        <div class="stat-item">
+            <h3>📊 المستوى</h3>
+            <p id="userLevel">مبتدئ</p>
+        </div>
+        <div class="stat-item">
+            <h3>⭐ النقاط</h3>
+            <p id="userPoints">0</p>
+        </div>
+        <div class="stat-item">
+            <h3>🏆 الإنجازات</h3>
+            <p id="userAchievements">0</p>
+        </div>
+    </div>
+    
+    <div class="dashboard-section">
+        <h2>📖 المواد الدراسية</h2>
+        <div id="subjectList"></div>
+    </div>
+    
+    <div class="dashboard-section">
+        <h2>👨‍👩‍👧‍👦 ولي الأمر</h2>
+        <p id="parentInfo">رقم ولي الأمر: </p>
+        <button onclick="showParentReport()">عرض تقرير الأداء</button>
+    </div>
+
+    <div class="dashboard-section" id="achievementsSection" style="display:none;">
+        <h2>🏆 إنجازاتي</h2>
+        <div id="achievementsList"></div>
+    </div>
+</div>
+
+<!-- قسم المواد -->
+<div class="container section" id="subjectSection">
+    <div class="platform-title">STUDY PRO</div>
+    <div class="platform-subtitle">BY ABO KAMAL</div>
+    <h1 id="subjectTitle">المواد الدراسية</h1>
+    <div id="subjectLessons"></div>
+    <button class="back-btn" onclick="showSection('dashboardSection')">العودة للوحة</button>
+</div>
+
+<!-- قسم الدرس مع التحكم المتقدم -->
+<div class="container section" id="lessonSection">
+    <div class="platform-title">STUDY PRO</div>
+    <div class="platform-subtitle">BY ABO KAMAL</div>
+    <h1 id="lessonTitle">الدرس</h1>
+    <div class="lesson" id="lessonContent">
+        <p id="lessonText">شرح الدرس هنا...</p>
+        
+        <!-- الفيديو الأساسي -->
+        <iframe id="lessonVideo" width="100%" height="250" src="" frameborder="0" allowfullscreen></iframe>
+        
+        <!-- أزرار التحكم المتقدمة -->
+        <div class="video-controls">
+            <button class="control-btn" onclick="toggleFullscreen()">📺 عرض كامل</button>
+            <button class="control-btn download-btn" onclick="downloadVideo()">💾 تنزيل الفيديو</button>
+            <button class="control-btn" onclick="togglePlaybackSpeed()">⚡ السرعة: 1x</button>
+            <button class="control-btn" onclick="restartVideo()">🔄 إعادة</button>
+        </div>
+        
+        <p id="teacherInfo" style="margin-top: 10px; font-size: 14px; color: #00c6ff;"></p>
+    </div>
+    <button onclick="startQuiz()">بدء الاختبار</button>
+    <button class="back-btn" onclick="showSection('subjectSection')">العودة للمواد</button>
+</div>
+
+<!-- قسم الاختبار -->
+<div class="container section" id="quizSection">
+    <div class="platform-title">STUDY PRO</div>
+    <div class="platform-subtitle">BY ABO KAMAL</div>
+    <h1>🧠 اختبار الدرس</h1>
+    <div class="progress-bar">
+        <div class="progress" id="quizProgress"></div>
+    </div>
+    <div id="quizContainer"></div>
+    <div id="quizResult" style="display:none;">
+        <h2 id="resultText">نتيجة الاختبار</h2>
+        <p id="scoreText">درجتك: 0/0</p>
+        <button class="back-btn" onclick="showSection('lessonSection')">العودة للدرس</button>
+    </div>
+</div>
+
+<!-- قسم تقرير ولي الأمر -->
+<div class="container section" id="parentSection">
+    <div class="platform-title">STUDY PRO</div>
+    <div class="platform-subtitle">BY ABO KAMAL</div>
+    <h1>📊 تقرير الأداء</h1>
+    <div class="stats">
+        <div class="stat-item">
+            <h3>📈 متوسط الدرجات</h3>
+            <p id="averageScore">0%</p>
+        </div>
+        <div class="stat-item">
+            <h3>✅ المواد المكتملة</h3>
+            <p id="completedSubjects">0/0</p>
+        </div>
+    </div>
+    <div class="dashboard-section">
+        <h3>تفاصيل التقدم</h3>
+        <div id="progressDetails"></div>
+    </div>
+    <button class="back-btn" onclick="showSection('dashboardSection')">العودة</button>
+</div>
+
+<!-- وضع العرض الكامل -->
+<div class="fullscreen-mode" id="fullscreenMode">
+    <button class="close-fullscreen" onclick="closeFullscreen()">✕ إغلاق</button>
+    <iframe id="fullscreenVideo" class="fullscreen-video" src="" frameborder="0" allowfullscreen></iframe>
+    <div class="video-controls">
+        <button class="control-btn" onclick="controlVideo('play')">▶ تشغيل</button>
+        <button class="control-btn" onclick="controlVideo('pause')">⏸ إوقف</button>
+        <button class="control-btn" onclick="togglePlaybackSpeed()">⚡ السرعة</button>
+        <button class="control-btn download-btn" onclick="downloadVideo()">💾 تنزيل</button>
+    </div>
+</div>
+
+<!-- لوحة تحكم المسؤول -->
+<div class="container section" id="adminDashboard">
+    <div class="platform-title">STUDY PRO</div>
+    <div class="platform-subtitle">BY ABO KAMAL</div>
+    <h1>🛠️ لوحة تحكم المسؤول</h1>
+    <div class="sync-status online">
+        🟢 متصل بقاعدة البيانات السحابية
+    </div>
+    
+    <div class="admin-section">
+        <h2>📹 رفع فيديوهات جديدة</h2>
+        <input type="text" id="adminLessonTitle" placeholder="عنوان الدرس">
+        <textarea id="adminLessonDesc" placeholder="وصف الدرس"></textarea>
+        <input type="text" id="adminTeacher" placeholder="اسم المدرس">
+        <input type="text" id="adminVideoURL" placeholder="رابط الفيديو (YouTube)">
+        
+        <select id="adminStage">
+            <option value="primary">ابتدائي</option>
+            <option value="middle">إعدادي</option>
+            <option value="secondary">ثانوي</option>
+        </select>
+        
+        <select id="adminGrade">
+            <option value="">اختر الصف</option>
+        </select>
+        
+        <select id="adminSubject">
+            <option value="">اختر المادة</option>
+        </select>
+        
+        <button class="admin-btn" onclick="addVideoToCloud()">☁️ رفع إلى السحابة</button>
+    </div>
+
+    <div class="admin-section">
+        <h2>📋 الدروس على السحابة</h2>
+        <div id="cloudLessonsList"></div>
+    </div>
+
+    <div class="admin-section">
+        <h2>💾 إدارة التخزين</h2>
+        <button class="admin-btn" onclick="exportCloudData()">📥 تصدير البيانات</button>
+        <button class="admin-btn" onclick="importCloudData()">📤 استيراد بيانات</button>
+        <button class="admin-btn" onclick="syncAllData()">🔄 مزامنة كاملة</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-item">
+            <h3>🎬 الدروس</h3>
+            <p id="cloudLessonsCount">0</p>
+        </div>
+        <div class="stat-item">
+            <h3>👨‍🏫 المدرسين</h3>
+            <p id="cloudTeachersCount">0</p>
+        </div>
+        <div class="stat-item">
+            <h3>📊 الحجم</h3>
+            <p id="cloudDataSize">0 KB</p>
+        </div>
+    </div>
+
+    <button class="back-btn" onclick="logoutAdmin()">خروج المسؤول</button>
+</div>
+
+<script>
+// 🔥 تكوين Firebase
+const firebaseConfig = {
+    apiKey: "AIzaSyC4e9OZ7XqY3Jw8K9dQ7Q6bV2mM1nLpO6u",
+    authDomain: "abokamal-education.firebaseapp.com",
+    projectId: "abokamal-education",
+    storageBucket: "abokamal-education.firebasestorage.app",
+    messagingSenderId: "123456789012",
+    appId: "1:123456789012:web:abcd1234efgh5678ijkl90"
+};
+
+// تهيئة Firebase
+let db = null;
+async function initializeFirebase() {
+    try {
+        if (typeof firebase !== 'undefined') {
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.firestore();
+            
+            // اختبار الاتصال
+            await db.collection('test').doc('connection').get();
+            console.log('✅ Firebase connected successfully');
+            showNotification('✅ تم الاتصال بالسحابة بنجاح', 'success');
+            return true;
+        }
+    } catch (error) {
+        console.log('❌ Firebase connection failed, using local storage');
+        showNotification('🔴 وضع عدم الاتصال - استخدام التخزين المحلي', 'warning');
+        return false;
+    }
+}
+
+// بيانات المسؤول
+const ADMIN_EMAIL = "admin@abokamal.com";
+const ADMIN_PASSWORD = "mu2532518mu";
+
+// متغيرات التطبيق
+let currentUser = null;
+let currentStage = '';
+let currentGrade = '';
+let currentSubject = '';
+let currentLesson = 0;
+let quizData = [];
+let currentQuizQuestion = 0;
+let quizScore = 0;
+let currentPlaybackSpeed = 1;
+
+// نظام الإنجازات
+const achievements = {
+    firstLogin: { name: "المبتدئ", icon: "🎯", earned: false },
+    completeFirstLesson: { name: "الطموح", icon: "📚", earned: false },
+    scoreAbove90: { name: "المتميز", icon: "⭐", earned: false },
+    completeAllLessons: { name: "الخبير", icon: "🏆", earned: false },
+    fiveLessons: { name: "المثابر", icon: "🔥", earned: false },
+    perfectScore: { name: "العبقري", icon: "💡", earned: false }
+};
+
+// 🔔 نظام الإشعارات
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.opacity = '0';
+        notification.style.transform = 'translateX(-50%) translateY(-20px)';
+        setTimeout(() => {
+            notification.remove();
+        }, 300);
+    }, 3000);
+}
+
+// 🎬 دوال التحكم في الفيديو الجديدة
+function convertToEmbedURL(url) {
+    if (!url) return '';
+    
+    // إذا كان رابط YouTube عادي، نحوله لـ embed
+    if (url.includes('youtube.com/watch?v=')) {
+        const videoId = url.split('v=')[1]?.split('&')[0];
+        return `https://www.youtube.com/embed/${videoId}`;
+    }
+    // إذا كان رابط youtu.be
+    else if (url.includes('youtu.be/')) {
+        const videoId = url.split('youtu.be/')[1]?.split('?')[0];
+        return `https://www.youtube.com/embed/${videoId}`;
+    }
+    // إذا كان رابط m.youtube
+    else if (url.includes('m.youtube.com')) {
+        const videoId = url.split('v=')[1]?.split('&')[0];
+        return `https://www.youtube.com/embed/${videoId}`;
+    }
+    
+    return url;
+}
+
+function toggleFullscreen() {
+    const videoUrl = document.getElementById('lessonVideo').src;
+    const fullscreenMode = document.getElementById('fullscreenMode');
+    const fullscreenVideo = document.getElementById('fullscreenVideo');
+    
+    fullscreenVideo.src = videoUrl;
+    fullscreenMode.style.display = 'flex';
+    showNotification('📺 تم تفعيل وضع العرض الكامل', 'info');
+}
+
+function closeFullscreen() {
+    document.getElementById('fullscreenMode').style.display = 'none';
+    document.getElementById('fullscreenVideo').src = '';
+}
+
+function downloadVideo() {
+    const videoUrl = document.getElementById('lessonVideo').src;
+    const lessonTitle = document.getElementById('lessonTitle').textContent;
+    
+    if (videoUrl.includes('youtube.com/embed/')) {
+        const videoId = videoUrl.split('/embed/')[1];
+        const downloadUrl = `https://www.y2mate.com/youtube/${videoId}`;
+        window.open(downloadUrl, '_blank');
+        showNotification('🌐 جاري فتح موقع التحميل...', 'info');
+    } else {
+        showNotification('⚠️ يمكنك مشاهدة الفيديو مباشرة أو حفظ الرابط', 'warning');
+        window.open(videoUrl, '_blank');
+    }
+}
+
+function togglePlaybackSpeed() {
+    const speeds = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+    const currentIndex = speeds.indexOf(currentPlaybackSpeed);
+    const nextIndex = (currentIndex + 1) % speeds.length;
+    currentPlaybackSpeed = speeds[nextIndex];
+    
+    // تحديث زر السرعة
+    const speedBtn = document.querySelector('.control-btn:nth-child(3)');
+    if (speedBtn) {
+        speedBtn.textContent = `⚡ السرعة: ${currentPlaybackSpeed}x`;
+    }
+    
+    showNotification(`سرعة التشغيل: ${currentPlaybackSpeed}x`, 'info');
+}
+
+function restartVideo() {
+    const video = document.getElementById('lessonVideo');
+    video.src += ''; // إعادة تحميل الفيديو
+    showNotification('🔄 تم إعادة تشغيل الفيديو', 'info');
+}
+
+function controlVideo(action) {
+    showNotification(`🔧 يمكنك استخدام عناصر التحكم في الفيديو مباشرة`, 'info');
+}
+
+// ☁️ دوال Firebase
+async function saveToCloud(data, collectionName) {
+    try {
+        if (db) {
+            await db.collection(collectionName).doc('data').set({
+                content: data,
+                lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            console.log("✅ Saved to cloud:", collectionName);
+            return true;
+        }
+    } catch (error) {
+        console.log("❌ Cloud save failed, using local storage");
+    }
+    
+    localStorage.setItem(collectionName, JSON.stringify(data));
+    return false;
+}
+
+async function loadFromCloud(collectionName) {
+    try {
+        if (db) {
+            const doc = await db.collection(collectionName).doc('data').get();
+            if (doc.exists) {
+                console.log("✅ Loaded from cloud:", collectionName);
+                return doc.data().content;
+            }
+        }
+    } catch (error) {
+        console.log("❌ Cloud load failed, using local storage");
+    }
+    
+    return JSON.parse(localStorage.getItem(collectionName) || '{}');
+}
+
+// 📊 نظام الإنجازات
+function checkAchievements() {
+    if (!currentUser.achievements) {
+        currentUser.achievements = {};
+    }
+    
+    let newAchievements = 0;
+    
+    // تحقيق المبتدئ (أول دخول)
+    if (!currentUser.achievements.firstLogin) {
+        currentUser.achievements.firstLogin = true;
+        showNotification('🎉 حصلت على إنجاز "المبتدئ"!', 'success');
+        newAchievements++;
+    }
+    
+    // تحقيق الطموح (إكمال أول درس)
+    const totalLessonsCompleted = Object.values(currentUser.progress || {}).reduce((total, subject) => {
+        return total + Object.keys(subject).length;
+    }, 0);
+    
+    if (totalLessonsCompleted >= 1 && !currentUser.achievements.completeFirstLesson) {
+        currentUser.achievements.completeFirstLesson = true;
+        showNotification('🎉 حصلت على إنجاز "الطموح"!', 'success');
+        newAchievements++;
+    }
+    
+    // تحقيق المثابر (5 دروس)
+    if (totalLessonsCompleted >= 5 && !currentUser.achievements.fiveLessons) {
+        currentUser.achievements.fiveLessons = true;
+        showNotification('🎉 حصلت على إنجاز "المثابر"!', 'success');
+        newAchievements++;
+    }
+    
+    // تحقيق المتميز (درجة فوق 90)
+    Object.values(currentUser.progress || {}).forEach(subject => {
+        Object.values(subject).forEach(score => {
+            if (score >= 90 && !currentUser.achievements.scoreAbove90) {
+                currentUser.achievements.scoreAbove90 = true;
+                showNotification('🎉 حصلت على إنجاز "المتميز"!', 'success');
+                newAchievements++;
+            }
+            
+            if (score === 100 && !currentUser.achievements.perfectScore) {
+                currentUser.achievements.perfectScore = true;
+                showNotification('🎉 حصلت على إنجاز "العبقري"!', 'success');
+                newAchievements++;
+            }
+        });
+    });
+    
+    // تحديث عدد الإنجازات
+    if (newAchievements > 0) {
+        updateUserAchievementsDisplay();
+    }
+}
+
+function updateUserAchievementsDisplay() {
+    const earnedAchievements = Object.values(currentUser.achievements || {}).filter(a => a).length;
+    document.getElementById('userAchievements').textContent = earnedAchievements;
+    
+    // عرض الإنجازات في لوحة التحكم
+    const achievementsList = document.getElementById('achievementsList');
+    if (earnedAchievements > 0) {
+        document.getElementById('achievementsSection').style.display = 'block';
+        achievementsList.innerHTML = '';
+        
+        Object.entries(achievements).forEach(([key, achievement]) => {
+            if (currentUser.achievements[key]) {
+                const badge = document.createElement('span');
+                badge.className = 'achievement-badge';
+                badge.innerHTML = `${achievement.icon} ${achievement.name}`;
+                achievementsList.appendChild(badge);
+            }
+        });
+    }
+}
+
+// 💾 نظام النسخ الاحتياطي
+async function createBackup() {
+    const backupData = {
+        users: await loadFromCloud("users"),
+        lessons: await loadFromCloud("lessonsData"),
+        timestamp: new Date().toISOString(),
+        version: "2.0"
+    };
+    
+    const encryptedData = btoa(JSON.stringify(backupData));
+    localStorage.setItem('autoBackup', encryptedData);
+    showNotification('💾 تم إنشاء نسخة احتياطية تلقائية', 'success');
+}
+
+async function restoreBackup() {
+    const backup = localStorage.getItem('autoBackup');
+    if (backup) {
+        try {
+            const backupData = JSON.parse(atob(backup));
+            await saveToCloud(backupData.users, "users");
+            await saveToCloud(backupData.lessons, "lessonsData");
+            showNotification('✅ تم استعادة النسخة الاحتياطية بنجاح', 'success');
+        } catch (error) {
+            showNotification('❌ فشل في استعادة النسخة الاحتياطية', 'error');
+        }
+    }
+}
+
+// دوال التطبيق الأساسية
+function showSection(sectionId) {
+    document.querySelectorAll('.section, .active').forEach(section => {
+        section.classList.remove('active');
+    });
+    document.getElementById(sectionId).classList.add('active');
+}
+
+// نظام التسجيل
+let isRegister = false;
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+const parentPhoneInput = document.getElementById("parentPhone");
+const passInput = document.getElementById("password");
+const actionBtn = document.getElementById("actionBtn");
+const toggleForm = document.getElementById("toggleForm");
+
+toggleForm.onclick = () => {
+    isRegister = !isRegister;
+    if(isRegister){
+        nameInput.style.display = "block";
+        phoneInput.style.display = "block";
+        parentPhoneInput.style.display = "block";
+        actionBtn.textContent = "تسجيل حساب جديد";
+        toggleForm.textContent = "هل لديك حساب بالفعل؟ سجل الدخول";
+    }else{
+        nameInput.style.display = "none";
+        phoneInput.style.display = "none";
+        parentPhoneInput.style.display = "none";
+        actionBtn.textContent = "تسجيل الدخول";
+        toggleForm.textContent = "ليس لديك حساب؟ سجل الآن";
+    }
+};
+
+actionBtn.onclick = async () => {
+    const email = emailInput.value.trim();
+    const pass = passInput.value.trim();
+    
+    if(email === ADMIN_EMAIL && pass === ADMIN_PASSWORD) {
+        showNotification('🛠️ مرحباً بك أيها المسؤول!', 'success');
+        await loadAdminDashboard();
+        showSection('adminDashboard');
+        return;
+    }
+    
+    if(isRegister){
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const parentPhone = parentPhoneInput.value.trim();
+        
+        if(!name || !email || !phone || !parentPhone || !pass) {
+            showNotification("⚠️ يرجى إكمال كل البيانات المطلوبة", 'warning');
+            return;
+        }
+        
+        const users = JSON.parse(localStorage.getItem("users") || "[]");
+        if(users.find(u => u.email === email)) {
+            showNotification("❌ هذا البريد الإلكتروني مسجل بالفعل!", 'error');
+            return;
+        }
+        
+        const newUser = {
+            name,
+            email,
+            phone,
+            parentPhone,
+            pass,
+            level: "مبتدئ",
+            points: 0,
+            progress: {},
+            joinDate: new Date().toLocaleDateString(),
+            achievements: {}
+        };
+        
+        users.push(newUser);
+        await saveToCloud(users, "users");
+        showNotification("🎉 تم إنشاء الحساب بنجاح!", 'success');
+        
+        isRegister = false;
+        nameInput.style.display = "none";
+        phoneInput.style.display = "none";
+        parentPhoneInput.style.display = "none";
+        actionBtn.textContent = "تسجيل الدخول";
+        toggleForm.textContent = "ليس لديك حساب؟ سجل الآن";
+        
+    } else {
+        const users = await loadFromCloud("users");
+        const user = users.find(u => u.email === email && u.pass === pass);
+        
+        if(!user) {
+            showNotification("❌ البريد الإلكتروني أو كلمة المرور غير صحيحة", 'error');
+            return;
+        }
+        
+        currentUser = user;
+        localStorage.setItem("currentUser", JSON.stringify(user));
+        
+        // فحص الإنجازات
+        checkAchievements();
+        showNotification(`🎯 مرحباً بعودتك ${user.name}!`, 'success');
+        showSection('languageSection');
+    }
+};
+
+// 🛠️ دوال لوحة المسؤول
+async function loadAdminDashboard() {
+    await updateAdminGradeOptions();
+    await loadCloudLessons();
+    await updateAdminStats();
+}
+
+async function addVideoToCloud() {
+    const title = document.getElementById('adminLessonTitle').value;
+    const content = document.getElementById('adminLessonDesc').value;
+    const teacher = document.getElementById('adminTeacher').value;
+    let videoURL = document.getElementById('adminVideoURL').value;
+    const stage = document.getElementById('adminStage').value;
+    const grade = document.getElementById('adminGrade').value;
+    const subject = document.getElementById('adminSubject').value;
+    
+    if(!title || !content || !teacher || !videoURL || !stage || !grade || !subject) {
+        showNotification("⚠️ يرجى إكمال جميع البيانات", 'warning');
+        return;
+    }
+    
+    // تحويل رابط YouTube لـ embed
+    videoURL = convertToEmbedURL(videoURL);
+    
+    const newLesson = {
+        title,
+        video: videoURL,
+        content,
+        teacher,
+        createdAt: new Date().toISOString()
+    };
+    
+    // حفظ في السحابة
+    const cloudData = await loadFromCloud("lessonsData");
+    if(!cloudData[stage]) cloudData[stage] = {};
+    if(!cloudData[stage][grade]) cloudData[stage][grade] = {};
+    if(!cloudData[stage][grade][subject]) cloudData[stage][grade][subject] = [];
+    
+    cloudData[stage][grade][subject].push(newLesson);
+    await saveToCloud(cloudData, "lessonsData");
+    
+    // إعادة تعيين الحقول
+    document.getElementById('adminLessonTitle').value = '';
+    document.getElementById('adminLessonDesc').value = '';
+    document.getElementById('adminTeacher').value = '';
+    document.getElementById('adminVideoURL').value = '';
+    
+    // تحديث القوائم
+    await loadCloudLessons();
+    await updateAdminStats();
+    
+    showNotification("✅ تم رفع الدرس إلى السحابة بنجاح!", 'success');
+}
+
+async function loadCloudLessons() {
+    const cloudData = await loadFromCloud("lessonsData");
+    const list = document.getElementById('cloudLessonsList');
+    list.innerHTML = '';
+    
+    let totalLessons = 0;
+    const teachers = new Set();
+    
+    for(const stage in cloudData) {
+        for(const grade in cloudData[stage]) {
+            for(const subject in cloudData[stage][grade]) {
+                const lessons = cloudData[stage][grade][subject];
+                totalLessons += lessons.length;
+                
+                lessons.forEach((lesson, index) => {
+                    teachers.add(lesson.teacher);
+                    const lessonDiv = document.createElement('div');
+                    lessonDiv.className = 'video-item';
+                    lessonDiv.innerHTML = `
+                        <h4>${lesson.title}</h4>
+                        <p><strong>المادة:</strong> ${subject} | <strong>الصف:</strong> ${grade}</p>
+                        <p><strong>المدرس:</strong> ${lesson.teacher}</p>
+                        <button class="delete-btn" onclick="deleteCloudLesson('${stage}', '${grade}', '${subject}', ${index})">🗑️ حذف</button>
+                    `;
+                    list.appendChild(lessonDiv);
+                });
+            }
+        }
+    }
+    
+    if(totalLessons === 0) {
+        list.innerHTML = '<p>لا توجد دروس على السحابة بعد</p>';
+    }
+}
+
+async function deleteCloudLesson(stage, grade, subject, index) {
+    if(confirm('هل أنت متأكد من حذف هذا الدرس من السحابة؟')) {
+        const cloudData = await loadFromCloud("lessonsData");
+        cloudData[stage][grade][subject].splice(index, 1);
+        await saveToCloud(cloudData, "lessonsData");
+        await loadCloudLessons();
+        await updateAdminStats();
+        showNotification('✅ تم حذف الدرس من السحابة بنجاح', 'success');
+    }
+}
+
+async function updateAdminStats() {
+    const cloudData = await loadFromCloud("lessonsData");
+    let totalLessons = 0;
+    const teachers = new Set();
+    
+    for(const stage in cloudData) {
+        for(const grade in cloudData[stage]) {
+            for(const subject in cloudData[stage][grade]) {
+                const lessons = cloudData[stage][grade][subject];
+                totalLessons += lessons.length;
+                lessons.forEach(lesson => teachers.add(lesson.teacher));
+            }
+        }
+    }
+    
+    document.getElementById('cloudLessonsCount').textContent = totalLessons;
+    document.getElementById('cloudTeachersCount').textContent = teachers.size;
+    document.getElementById('cloudDataSize').textContent = `${Math.round(JSON.stringify(cloudData).length / 1024)} KB`;
+}
+
+// 💾 دوال التخزين
+async function exportCloudData() {
+    const users = await loadFromCloud("users");
+    const lessons = await loadFromCloud("lessonsData");
+    
+    const allData = {
+        users,
+        lessons,
+        exportDate: new Date().toISOString()
+    };
+    
+    const dataStr = JSON.stringify(allData, null, 2);
+    const blob = new Blob([dataStr], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `study_pro_backup_${new Date().toLocaleDateString()}.json`;
+    a.click();
+    showNotification('📥 تم تصدير البيانات بنجاح', 'success');
+}
+
+async function importCloudData() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json';
+    input.onchange = async (e) => {
+        const file = e.target.files[0];
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+            try {
+                const data = JSON.parse(e.target.result);
+                await saveToCloud(data.users, "users");
+                await saveToCloud(data.lessons, "lessonsData");
+                showNotification('✅ تم استيراد البيانات بنجاح!', 'success');
+                await loadCloudLessons();
+                await updateAdminStats();
+            } catch (error) {
+                showNotification('❌ فشل في استيراد البيانات', 'error');
+            }
+        };
+        reader.readAsText(file);
+    };
+    input.click();
+}
+
+async function syncAllData() {
+    showNotification('🔄 جاري مزامنة جميع البيانات...', 'info');
+    await loadCloudLessons();
+    await updateAdminStats();
+    showNotification('✅ تمت المزامنة بنجاح!', 'success');
+}
+
+// 📚 باقي الدوال الأساسية
+function showGradeSection() {
+    currentStage = document.getElementById("stageSelect").value;
+    const gradeSelect = document.getElementById("gradeSelect");
+    gradeSelect.innerHTML = "";
+    
+    let grades = [];
+    if(currentStage == "primary") {
+        grades = ["الصف الأول الابتدائي", "الصف الثاني الابتدائي", "الصف الثالث الابتدائي", "الصف الرابع الابتدائي", "الصف الخامس الابتدائي", "الصف السادس الابتدائي"];
+    } else if(currentStage == "middle") {
+        grades = ["الصف الأول الإعدادي", "الصف الثاني الإعدادي", "الصف الثالث الإعدادي"];
+    } else if(currentStage == "secondary") {
+        grades = ["الصف الأول الثانوي", "الصف الثاني الثانوي", "الصف الثالث الثانوي"];
+    }
+    
+    grades.forEach(grade => {
+        const option = document.createElement("option");
+        option.value = grade;
+        option.textContent = grade;
+        gradeSelect.appendChild(option);
+    });
+    
+    showSection('gradeSection');
+}
+
+async function showDashboard() {
+    currentGrade = document.getElementById("gradeSelect").value;
+    
+    if(currentUser) {
+        document.getElementById("userLevel").textContent = currentUser.level || "مبتدئ";
+        document.getElementById("userPoints").textContent = currentUser.points || 0;
+        document.getElementById("parentInfo").textContent = `رقم ولي الأمر: ${currentUser.parentPhone}`;
+        updateUserAchievementsDisplay();
+    }
+    
+    const subjectList = document.getElementById("subjectList");
+    subjectList.innerHTML = "";
+    
+    let subjects = [];
+    if(currentStage == "primary") {
+        subjects = ["اللغة العربية", "الرياضيات", "العلوم", "التربية الدينية"];
+    } else if(currentStage == "middle") {
+        subjects = ["اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "العلوم"];
+    } else if(currentStage == "secondary") {
+        if(currentGrade == "الصف الأول الثانوي" || currentGrade == "الصف الثاني الثانوي") {
+            subjects = ["اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "العلوم المتكاملة"];
+        } else {
+            subjects = ["اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "الفيزياء", "الكيمياء", "الأحياء"];
+        }
+    }
+    
+    subjects.forEach(subject => {
+        const button = document.createElement("button");
+        button.textContent = subject;
+        button.className = "subject-btn";
+        button.onclick = () => showSubject(subject);
+        subjectList.appendChild(button);
+    });
+    
+    showSection('dashboardSection');
+}
+
+async function showSubject(subject) {
+    currentSubject = subject;
+    document.getElementById("subjectTitle").textContent = subject;
+    
+    const subjectLessons = document.getElementById("subjectLessons");
+    subjectLessons.innerHTML = "";
+    
+    const cloudData = await loadFromCloud("lessonsData");
+    const lessons = cloudData[currentStage]?.[currentGrade]?.[subject] || [];
+    
+    if(lessons.length === 0) {
+        subjectLessons.innerHTML = `
+            <div class="lesson">
+                <h3>🚧 قيد التطوير</h3>
+                <p>سيتم إضافة الدروس لهذه المادة قريباً...</p>
+            </div>
+        `;
+    } else {
+        const lessonList = document.createElement("div");
+        lessonList.className = "lesson-list";
+        
+        lessons.forEach((lesson, index) => {
+            const lessonDiv = document.createElement("div");
+            lessonDiv.className = "lesson-item";
+            lessonDiv.innerHTML = `
+                <h3>${lesson.title}</h3>
+                <p>${lesson.content}</p>
+                <div class="teacher-badge">المدرس: ${lesson.teacher}</div>
+                <button class="subject-btn" onclick="showLesson(${index})">📺 شاهد الدرس</button>
+            `;
+            lessonList.appendChild(lessonDiv);
+        });
+        
+        subjectLessons.appendChild(lessonList);
+    }
+    
+    showSection('subjectSection');
+}
+
+async function showLesson(lessonIndex) {
+    const cloudData = await loadFromCloud("lessonsData");
+    const lessons = cloudData[currentStage]?.[currentGrade]?.[currentSubject] || [];
+    
+    if(lessons.length > lessonIndex) {
+        const lesson = lessons[lessonIndex];
+        document.getElementById("lessonTitle").textContent = lesson.title;
+        document.getElementById("lessonText").textContent = lesson.content;
+        document.getElementById("lessonVideo").src = lesson.video;
+        document.getElementById("teacherInfo").innerHTML = `<span class="teacher-badge">المدرس: ${lesson.teacher}</span>`;
+        showSection('lessonSection');
+    }
+}
+
+// 🔄 تحديث قوائم المسؤول
+async function updateAdminGradeOptions() {
+    const adminStage = document.getElementById('adminStage').value;
+    const adminGrade = document.getElementById('adminGrade');
+    adminGrade.innerHTML = '<option value="">اختر الصف</option>';
+    
+    let grades = [];
+    if(adminStage == "primary") {
+        grades = ["الصف الأول الابتدائي", "الصف الثاني الابتدائي", "الصف الثالث الابتدائي", "الصف الرابع الابتدائي", "الصف الخامس الابتدائي", "الصف السادس الابتدائي"];
+    } else if(adminStage == "middle") {
+        grades = ["الصف الأول الإعدادي", "الصف الثاني الإعدادي", "الصف الثالث الإعدادي"];
+    } else if(adminStage == "secondary") {
+        grades = ["الصف الأول الثانوي", "الصف الثاني الثانوي", "الصف الثالث الثانوي"];
+    }
+    
+    grades.forEach(grade => {
+        const option = document.createElement("option");
+        option.value = grade;
+        option.textContent = grade;
+        adminGrade.appendChild(option);
+    });
+    
+    await updateAdminSubjectOptions();
+}
+
+async function updateAdminSubjectOptions() {
+    const adminStage = document.getElementById('adminStage').value;
+    const adminGrade = document.getElementById('adminGrade').value;
+    const adminSubject = document.getElementById('adminSubject');
+    adminSubject.innerHTML = '<option value="">اختر المادة</option>';
+    
+    let subjects = [];
+    if(adminStage == "primary") {
+        subjects = ["اللغة العربية", "الرياضيات", "العلوم", "التربية الدينية"];
+    } else if(adminStage == "middle") {
+        subjects = ["اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "العلوم"];
+    } else if(adminStage == "secondary") {
+        if(adminGrade.includes("الأول") || adminGrade.includes("الثاني")) {
+            subjects = ["اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "العلوم المتكاملة"];
+        } else {
+            subjects = ["اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "الفيزياء", "الكيمياء", "الأحياء"];
+        }
+    }
+    
+    subjects.forEach(subject => {
+        const option = document.createElement("option");
+        option.value = subject;
+        option.textContent = subject;
+        adminSubject.appendChild(option);
+    });
+}
+
+function logoutAdmin() {
+    showSection('startSection');
+    emailInput.value = '';
+    passInput.value = '';
+    showNotification('👋 تم تسجيل الخروج بنجاح', 'info');
+}
+
+// 🧠 دوال الاختبارات
+function startQuiz() {
+    const lessonTitle = document.getElementById("lessonTitle").textContent;
+    quizData = [
+        {
+            question: "ما هو رأيك في هذا الدرس؟",
+            options: ["ممتاز", "جيد", "مقبول", "بحاجة لتحسين"],
+            correct: 0
+        },
+        {
+            question: "هل فهمت المحتوى بشكل جيد؟",
+            options: ["نعم تماماً", "نوعاً ما", "قليلاً", "لا لم أفهم"],
+            correct: 0
+        },
+        {
+            question: "ما تقييمك لطريقة شرح المدرس؟",
+            options: ["ممتازة", "جيدة", "مقبولة", "تحتاج تحسين"],
+            correct: 0
+        }
+    ];
+    currentQuizQuestion = 0;
+    quizScore = 0;
+    showQuizQuestion();
+    showSection('quizSection');
+}
+
+function showQuizQuestion() {
+    const quizContainer = document.getElementById("quizContainer");
+    const quizProgress = document.getElementById("quizProgress");
+    const quizResult = document.getElementById("quizResult");
+    
+    quizResult.style.display = 'none';
+    quizContainer.style.display = 'block';
+    
+    const progress = ((currentQuizQuestion) / quizData.length) * 100;
+    quizProgress.style.width = `${progress}%`;
+    
+    if(currentQuizQuestion >= quizData.length) {
+        showQuizResult();
+        return;
+    }
+    
+    const question = quizData[currentQuizQuestion];
+    quizContainer.innerHTML = `
+        <div class="quiz-question">
+            <h3>${question.question}</h3>
+        </div>
+        <div class="quiz-options">
+            ${question.options.map((option, index) => `
+                <div class="quiz-option" onclick="checkAnswer(${index})">
+                    ${option}
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+function checkAnswer(selectedIndex) {
+    const question = quizData[currentQuizQuestion];
+    const options = document.querySelectorAll('.quiz-option');
+    
+    options.forEach((option, index) => {
+        if(index === question.correct) {
+            option.classList.add('correct');
+        } else if(index === selectedIndex && index !== question.correct) {
+            option.classList.add('wrong');
+        }
+        option.style.pointerEvents = 'none';
+    });
+    
+    if(selectedIndex === question.correct) {
+        quizScore++;
+    }
+    
+    setTimeout(() => {
+        currentQuizQuestion++;
+        showQuizQuestion();
+    }, 1500);
+}
+
+function showQuizResult() {
+    const quizContainer = document.getElementById("quizContainer");
+    const quizResult = document.getElementById("quizResult");
+    const resultText = document.getElementById("resultText");
+    const scoreText = document.getElementById("scoreText");
+    
+    quizContainer.style.display = 'none';
+    quizResult.style.display = 'block';
+    
+    const percentage = Math.round((quizScore / quizData.length) * 100);
+    scoreText.textContent = `درجتك: ${quizScore}/${quizData.length} (${percentage}%)`;
+    
+    if(percentage >= 80) {
+        resultText.textContent = "🎉 ممتاز! أداء رائع";
+        resultText.style.color = "#4CAF50";
+    } else if(percentage >= 60) {
+        resultText.textContent = "👍 جيد جداً، استمر في التقدم";
+        resultText.style.color = "#FFC107";
+    } else {
+        resultText.textContent = "📚 تحتاج للمزيد من المذاكرة، لا تيأس";
+        resultText.style.color = "#f44336";
+    }
+    
+    updateUserProgress(percentage);
+}
+
+function updateUserProgress(score) {
+    if(!currentUser) return;
+    
+    if(!currentUser.progress) currentUser.progress = {};
+    if(!currentUser.progress[currentSubject]) currentUser.progress[currentSubject] = {};
+    
+    currentUser.progress[currentSubject][currentLesson] = score;
+    currentUser.points = (currentUser.points || 0) + Math.floor(score / 5);
+    
+    const points = currentUser.points;
+    if(points >= 1000) currentUser.level = "خبير 🏆";
+    else if(points >= 500) currentUser.level = "متقدم ⭐";
+    else if(points >= 100) currentUser.level = "متوسط 📈";
+    else currentUser.level = "مبتدئ 🌱";
+    
+    const users = JSON.parse(localStorage.getItem("users") || "[]");
+    const userIndex = users.findIndex(u => u.email === currentUser.email);
+    if(userIndex !== -1) {
+        users[userIndex] = currentUser;
+        localStorage.setItem("users", JSON.stringify(users));
+        localStorage.setItem("currentUser", JSON.stringify(currentUser));
+        saveToCloud(users, "users");
+    }
+    
+    // فحص الإنجازات بعد تحديث التقدم
+    checkAchievements();
+}
+
+function showParentReport() {
+    if(!currentUser) return;
+    
+    let totalScore = 0;
+    let scoreCount = 0;
+    let completedSubjects = 0;
+    
+    Object.values(currentUser.progress || {}).forEach(subject => {
+        const scores = Object.values(subject);
+        if(scores.length > 0) completedSubjects++;
+        scores.forEach(score => {
+            totalScore += score;
+            scoreCount++;
+        });
+    });
+    
+    const averageScore = scoreCount > 0 ? Math.round(totalScore / scoreCount) : 0;
+    const totalSubjects = 5;
+    
+    document.getElementById("averageScore").textContent = `${averageScore}%`;
+    document.getElementById("completedSubjects").textContent = `${completedSubjects}/${totalSubjects}`;
+    
+    // عرض تفاصيل التقدم
+    const progressDetails = document.getElementById("progressDetails");
+    progressDetails.innerHTML = '';
+    
+    Object.entries(currentUser.progress || {}).forEach(([subject, lessons]) => {
+        const subjectDiv = document.createElement('div');
+        subjectDiv.style.cssText = 'background: rgba(255,255,255,0.1); padding: 10px; margin: 5px 0; border-radius: 5px;';
+        subjectDiv.innerHTML = `<strong>${subject}:</strong> ${Object.keys(lessons).length} درس مكتمل`;
+        progressDetails.appendChild(subjectDiv);
+    });
+    
+    showSection('parentSection');
+}
+
+// 📥 تحميل أولي
+window.onload = async function() {
+    // تهيئة Firebase
+    await initializeFirebase();
+    
+    // استعادة النسخة الاحتياطية إذا لزم الأمر
+    await restoreBackup();
+    
+    const savedUser = localStorage.getItem("currentUser");
+    if(savedUser) {
+        currentUser = JSON.parse(savedUser);
+        showSection('dashboardSection');
+        checkAchievements();
+        showNotification('🎯 مرحباً بعودتك!', 'success');
+    }
+    
+    // إنشاء نسخة احتياطية تلقائية كل 5 دقائق
+    setInterval(createBackup, 300000);
+    
+    // تحديث حالة السحابة
+    try {
+        await loadFromCloud("lessonsData");
+        document.querySelectorAll('.sync-status').forEach(status => {
+            status.innerHTML = '🟢 متصل بالسحابة';
+            status.className = 'sync-status online';
+        });
+    } catch (error) {
+        document.querySelectorAll('.sync-status').forEach(status => {
+            status.innerHTML = '🔴 غير متصل - استخدام وضع عدم الاتصال';
+            status.className = 'sync-status offline';
+        });
+    }
+};
+
+// إضافة event listeners
+document.getElementById('adminStage').addEventListener('change', updateAdminGradeOptions);
+document.getElementById('adminGrade').addEventListener('change', updateAdminSubjectOptions);
+</script>
+</body>
+</html>
